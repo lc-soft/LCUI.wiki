@@ -13,14 +13,14 @@
 
 int main( int argc, char **argv )
 {
-	LCUI_Widget root, txt;
+        LCUI_Widget root, txt;
 
-	LCUI_Init();
-	root = LCUIWidget_GetRoot();
-	txt = LCUIWidget_New( "textview" );
-	TextView_SetText( txt, "Hello, World!" );
-	Widget_Append( root, txt );
-	return LCUI_Main();
+        LCUI_Init();
+        root = LCUIWidget_GetRoot();
+        txt = LCUIWidget_New( "textview" );
+        TextView_SetText( txt, "Hello, World!" );
+        Widget_Append( root, txt );
+        return LCUI_Main();
 }
 
 ```
