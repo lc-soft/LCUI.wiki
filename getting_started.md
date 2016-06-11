@@ -74,6 +74,8 @@ int main( int argc, char **argv )
 继续讲解代码：
 - TextView_SetTextAlign() 函数是属于 TextView 部件的，用于设置文本对齐方式，对齐方式有：靠左（SV_LEFT）、居中（SV_CENTER）、靠右（SV_RIGHT），SV 是样式值（Style Value）的缩写。
 - `[size=18px]` 表示的是将字体的大小设置为 18 像素。TextView 部件默认支持样式标签，但当前支持的样式标签只有 `[size]` 和 `[color]`，你可以直接在文本内使用它们来设置简单的样式。
-- SetStyle() 是一个宏，主要用于简化部件样式表的修改操作，感兴趣的可以查看它的定义。每个部件都有四张样式表：style（当前应用的样式）、inherited_style（继承过来的样式）、custom_style（自定义样式）、cached_style（缓存的样式），style 表是由 inherited_style 和 custom_style 这两张样式表合并而成的，通常为部件添加额外的样式只需要修改 custom_style，而其它三张表是由 LCUI 负责生成的，即使手动修改它的内容也会很快还原。
+- 调用 SetStyle() 为部件设置外边距、内边距和边框，上外边距和左外边距都为 25 像素，上内边距为 25 像素，边框线的宽度为 1 像素，颜色为纯黑。
+- SetStyle() 是一个宏，主要用于简化部件样式表的修改操作，感兴趣的话可以查看它的定义。每个部件都有四张样式表：style（当前应用的样式）、inherited_style（继承过来的样式）、custom_style（自定义样式）、cached_style（缓存的样式），style 表是由 inherited_style 和 custom_style 这两张样式表合并而成的，通常为部件添加额外的样式只需要修改 custom_style，而其它三张表是由 LCUI 负责生成的，即使手动修改它的内容也会很快还原。
+- 调用 Widget_Resize() 调整部件的尺寸为 200 x 100。
 
 （待续...）
