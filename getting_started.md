@@ -33,7 +33,7 @@ int main( int argc, char **argv )
 
 - 开头两行引入了 `LCUI_Build.h` 和 `LCUI/LCUI.h`，这两个头文件中主要包含了 LCUI 应用程序必要的相关参数、数据结构定义以及常用函数声明。
 - 接着又引入了 `LCUI/gui/widget.h` 和 `LCUI/gui/widget/textview.h`，这两个头文件是属于图形界面相关的，在 LCUI 中，组成图形界面的基本元素是部件（widget），你也可以将其理解为控件（Control）， `widget.h` 包含了部件相关的通用操作函数，而 `textview.h` 包含了预置的文本显示（textview）部件的相关操作函数。
-- 在 main() 函数中，定义了两个类型为 `LCUI_Widget` 的变量，用于保存已创建的部件。
+- 在 main() 函数中，定义了两个类型为 `LCUI_Widget` 的变量，用于保存后面将要用到的部件。
 - 调用 LCUI_Init() 函数初始化 LCUI，LCUI 大部分功能都必须在初始化后才能使用。
 - 调用 LCUIWidget_GetRoot() 函数获取根级部件，在 LCUI 中，只有根级部件内的部件才能显示在屏幕上。
 - 调用 LCUIWidget_New() 函数创建一个类型为 `textview` 的部件，并用 `txt` 变量保存。
