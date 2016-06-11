@@ -41,4 +41,39 @@ int main( int argc, char **argv )
 - 在部件创建完后，需要调用 Widget_Append() 函数将它追加到根级部件上，以让 LCUI 能够处理并将它显示在屏幕上。
 - 最后，调用 LCUI_Main() 函数进入 LCUI 的主循环，执行后续产生的各种任务，顺便让程序保持运行。
 
+## 改进视觉效果
+
+以上程序主要实现了简单的文本显示，接下来将介绍如何调整文字的位置、大小、颜色。
+
+``` c
+#include <LCUI_Build.h>
+#include <LCUI/LCUI.h>
+#include <LCUI/gui/widget.h>
+#include <LCUI/gui/widget/textview.h>
+
+int main( int argc, char **argv )
+{
+        LCUI_Widget root, txt;
+
+        LCUI_Init();
+        root = LCUIWidget_GetRoot();
+        txt = LCUIWidget_New( "textview" );
+        TextView_SetTextAlign( txt, SV_CENTER );
+        TextView_SetText( txt, "[size=18px]Hello, World![/size]" );
+        SetStyle( txt->custom_style, key_margin_top, 25, px );
+        SetStyle( txt->custom_style, key_margin_left, 25, px );
+        SetStyle( txt->custom_style, key_padding_top, 25, px );
+        SetStyle( txt->custom_style, key_border_width, 1, px );
+        SetStyle( txt->custom_style, key_border_color, RGB( 0, 0, 0 ), color );
+        Widget_Resize( txt, 200, 100 );
+        Widget_Append( root, txt );
+        return LCUI_Main();
+}
+```
+
+继续讲解代码：
+- TextView_SetTextAlign() 函数是属于 TextView 部件的，用于设置文本对齐方式，对齐方式有：靠左（SV_LEFT）、居中（SV_CENTER）、靠右（SV_RIGHT），SV 是样式值（Style Value）的缩写。
+- `[size=18px]` 表示的是将字体的大小设置为 18 像素。TextView 部件默认支持样式标签，但当前支持的样式标签只有 `[size]` 和 `[color]`，你可以直接在文本内使用它们来设置简单的样式。
+- SetStyle() 是一个宏，主要用于简化部件样式表的修改操作，感兴趣的可以查看它的定义。每个部件都有四张样式表：style（当前应用的样式）、inherited_style（继承过来的样式）、custom_style（自定义样式）、cached_style（缓存的样式），style 表是由 inherited_style 和 custom_style 这两张样式表合并而成的，通常为部件添加额外的样式只需要修改 custom_style，而其它三张表是由 LCUI 负责生成的，即使手动修改它的内容也会很快还原。
+
 （待续...）
