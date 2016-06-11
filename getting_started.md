@@ -71,6 +71,10 @@ int main( int argc, char **argv )
 }
 ```
 
+在原有的代码上补充了几行代码，运行效果如下：
+
+![运行效果](http://lcui.lc-soft.io/static/images/wiki/getting_started_step_2.png)
+
 继续讲解代码：
 - TextView_SetTextAlign() 函数是属于 TextView 部件的，用于设置文本对齐方式，对齐方式有：靠左（SV_LEFT）、居中（SV_CENTER）、靠右（SV_RIGHT），SV 是样式值（Style Value）的缩写。
 - `[size=18px]` 表示的是将字体的大小设置为 18 像素。TextView 部件默认支持样式标签，但当前支持的样式标签只有 `[size]` 和 `[color]`，你可以直接在文本内使用它们来设置简单的样式。
