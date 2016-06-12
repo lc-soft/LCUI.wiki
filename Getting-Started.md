@@ -235,8 +235,9 @@ int main( int argc, char **argv )
 }
 ```
 
-以上代码的功能是让按钮在点击后，将 "hello, world!" 更改为 "第一个 LCUI 应用程序"，代码具体说明如下：
-- 使用 LCUIWidget_GetById() 函数根据 ID 来获取需要操作的部件
+以上代码的功能是让按钮在点击后将 "hello, world!" 更改为 "第一个 LCUI 应用程序"，代码具体说明如下：
+
+- 使用 LCUIWidget_GetById() 函数根据 ID 来获取需要操作的部件。
 - 为按钮绑定 `click` 事件，事件处理函数为 OnBtnClick()，附加的数据是 txt，该数据不需要析构函数，所以为 NULL。
 - 在 OnBtnClick() 函数中，第一个参数是绑定该事件的部件，第二个参数是事件相关的数据，第三个是触发该事件时传递的额外参数，这个参数通常用不到。
 - 绑定事件时保存的附加数据存在于 data 成员变量中，即：`e->data`。
