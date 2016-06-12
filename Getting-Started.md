@@ -93,7 +93,7 @@ LCUI 有提供 `Widget_Move()` 函数，用于修改部件的坐标，但对于�
 
 ## 使用 XML 和 CSS 简化界面描述代码
 
-LCUI 支持使用 XML 和 CSS 代码描述界面的布局和样式，以下是代码：
+LCUI 支持使用 XML 和 CSS 代码描述界面的布局和样式，以下是代码，请将其保存为 `helloworld.css` 文件。
 
 ``` css
 textview.text-hello {
@@ -112,6 +112,8 @@ textview.text-hello {
 `textview.text-hello` 是选择器，`textview` 指的是部件类型，而 `.text-hello` 指的是样式类，也就是说 {} 花括号里的 CSS 样式只对拥有 `text-hello` 类的 `textview` 部件有效。
 
 color、font-size、font-family、text-align 这四个属性是 textview 部件扩展的属性，仅对 textview 类型的部件有效，分别用于设置文字的颜色、字体大小、字族名称、对齐方式。
+
+新建 `helloworld.xml` 文件，保存以下代码：
 
 ``` xml
 <?xml version="1.0" encoding="UTF-8" ?>
