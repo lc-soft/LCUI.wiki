@@ -54,17 +54,20 @@ int main( int argc, char **argv )
 int main( int argc, char **argv )
 {
         LCUI_Widget root, txt;
+        LCUI_StyleSheet style;
 
         LCUI_Init();
         root = LCUIWidget_GetRoot();
         txt = LCUIWidget_New( "textview" );
-        TextView_SetTextAlign( txt, SV_CENTER );
+        style = txt->custom_style;
+        SetStyle( style, key_margin_top, 25, px );
+        SetStyle( style, key_margin_left, 25, px );
+        SetStyle( style, key_padding_top, 25, px );
+        SetStyle( style, key_border_width, 1, px );
+        SetStyle( style, key_border_color, RGB( 0, 0, 0 ), color );
+        SetStyle( style, key_background_color, RGB( 245, 245, 245 ), color );
         TextView_SetText( txt, "[size=18px]Hello, World![/size]" );
-        SetStyle( txt->custom_style, key_margin_top, 25, px );
-        SetStyle( txt->custom_style, key_margin_left, 25, px );
-        SetStyle( txt->custom_style, key_padding_top, 25, px );
-        SetStyle( txt->custom_style, key_border_width, 1, px );
-        SetStyle( txt->custom_style, key_border_color, RGB( 0, 0, 0 ), color );
+        TextView_SetTextAlign( txt, SV_CENTER );
         Widget_Resize( txt, 200, 100 );
         Widget_Append( root, txt );
         return LCUI_Main();
@@ -76,10 +79,82 @@ int main( int argc, char **argv )
 ![运行效果](http://lcui.lc-soft.io/static/images/wiki/getting_started_step_2.png)
 
 继续讲解代码：
-- TextView_SetTextAlign() 函数是属于 TextView 部件的，用于设置文本对齐方式，对齐方式有：靠左（SV_LEFT）、居中（SV_CENTER）、靠右（SV_RIGHT），SV 是样式值（Style Value）的缩写。
+- 为节省后面代码的宽度，定义了一个类型为 `LCUI_StyleSheet` 的 `style` 变量来引用 `txt->custom_style`。每个部件都有四张样式表：style（当前应用的样式）、inherited_style（继承的样式）、custom_style（自定义样式）、cached_style（缓存的样式），style 表是由 inherited_style 和 custom_style 这两张样式表合并而成的，通常为部件添加额外的样式只需要修改 custom_style 表，而其它三张表是由 LCUI 负责生成的，即使手动修改它的内容也会很快还原。
+- 调用 SetStyle() 为部件设置外边距、内边距、边框和背景色，上外边距和左外边距都为 25 像素，上内边距为 25 像素，边框线的宽度为 1 像素，颜色为纯黑，背景色为灰色。
+- SetStyle() 是一个宏，主要用于简化部件样式表的修改操作，感兴趣的话可以查看它的定义。
+- `key_` 的开头标识符都是枚举，为方便识别，并没有和普通枚举那样采用全大写字母的命名方式。
 - `[size=18px]` 表示的是将字体的大小设置为 18 像素。TextView 部件默认支持样式标签，但当前支持的样式标签只有 `[size]` 和 `[color]`，你可以直接在文本内使用它们来设置简单的样式。
-- 调用 SetStyle() 为部件设置外边距、内边距和边框，上外边距和左外边距都为 25 像素，上内边距为 25 像素，边框线的宽度为 1 像素，颜色为纯黑。
-- SetStyle() 是一个宏，主要用于简化部件样式表的修改操作，感兴趣的话可以查看它的定义。每个部件都有四张样式表：style（当前应用的样式）、inherited_style（继承过来的样式）、custom_style（自定义样式）、cached_style（缓存的样式），style 表是由 inherited_style 和 custom_style 这两张样式表合并而成的，通常为部件添加额外的样式只需要修改 custom_style，而其它三张表是由 LCUI 负责生成的，即使手动修改它的内容也会很快还原。
+- TextView_SetTextAlign() 函数为 TextView 部件设置文本对齐方式，支持的对齐方式有三种：靠左（SV_LEFT）、居中（SV_CENTER）、靠右（SV_RIGHT），SV 是样式值（Style Value）的缩写。
 - 调用 Widget_Resize() 调整部件的尺寸为 200 x 100。
+
+看了上面的代码你可能会想：为什么修改部件的坐标需要设置外边距？不是直接设置 xy 坐标就可以了吗？
+
+LCUI 有提供 `Widget_Move()` 函数，用于修改部件的坐标，但对于默认定位方式的部件来说，这个函数并没有任何效果。LCUI 的布局方式和浏览器中的网页布局类似，部件在默认的定位方式下，能够影响坐标的只有外边距，除非更改该部件的定位方式，具体内容在后面的章节中会介绍。
+
+## 使用 XML 和 CSS 简化界面描述代码
+
+LCUI 支持使用 XML 和 CSS 代码描述界面的布局和样式，以下是代码：
+
+``` css
+textview.text-hello {
+  color: #8cc63f;
+  font-size: 18px;
+  font-family: "Comic Sans MS";
+  text-align: center;
+  padding: 25px;
+  margin: 25px 0 0 25px;
+  border: 1px solid #000;
+}
+```
+
+这里的 CSS 代码对于有写过网页的人来说应该很容易理解，如果你对 CSS 代码的语法规则并不了解，可以参考网上的相关教程。LCUI 虽然支持 CSS 代码解析，但与网页浏览器不同，只支持处理简单的 CSS 样式。
+
+`textview.text-hello` 是选择器，`textview` 指的是部件类型，而 `.text-hello` 指的是样式类，也就是说 {} 花括号里的 CSS 样式只对拥有 `text-hello` 类的 `textview` 部件有效。
+
+color、font-size、font-family、text-align 这四个属性是 textview 部件扩展的属性，仅对 textview 类型的部件有效，分别用于设置文字的颜色、字体大小、字族名称、对齐方式。
+
+``` xml
+<?xml version="1.0" encoding="UTF-8" ?>
+<lcui-app>
+  <resource type="text/css" src="helloworld.css"/>
+  <resource type="application/font-ttf" src="C:/Windows/Fonts/comic.ttf"/>
+  <ui>
+    <widget type="textview" class="text-hello">Hello, World!</widget>
+  </ui>
+</lcui-app>
+```
+
+以下是这段 XML 代码的说明：
+- 第一行指定了 XML 的版本及文档编码方式。
+- `<lcui-app>` 标签是表示里面的代码是针对 LCUI 应用程序的。
+- `<resource>` 标签用于指示 LCUI 需要加载的资源，`type` 属性表示资源的类型，`src` 属性表示资源文件的位置。
+- 加载 `helloworld.css` 资源文件，将其内容作为 CSS 文本来处理。
+- 加载 `C:/Windows/Fonts/comic.ttf` 资源文件，将其作为 ttf 字体文件来处理。
+- `<ui>` 标签用于容纳所有与界面相关的内容，一个 XML 文档中只能有一个 `<ui>` 标签，相当于 HTML 文档中的 `<body>` 标签。
+- `<widget>` 标签指示 LCUI 创建一个部件，`type` 属性表示部件类型，`class` 属性表示该部件拥有的样式类。`<widget>` 标签内可以嵌套文本，但文本是否有用取决于该类型的部件是否支持。
+- 创建一个 `textivew` 类型的部件，拥有 `text-hello` 样式类，并设置其文本内容为 `Hello, World!`。
+
+``` c
+#include <LCUI_Build.h>
+#include <LCUI/LCUI.h>
+#include <LCUI/gui/widget.h>
+#include <LCUI/gui/builder.h>
+
+int main( int argc, char **argv )
+{
+	LCUI_Widget root, pack;
+	LCUI_Init();
+	root = LCUIWidget_GetRoot();
+	pack = LCUIBuilder_LoadFile( "helloworld.xml" );
+	if( !pack ) {
+		return -1;
+	}
+	Widget_Append( root, pack ); 
+	Widget_Unwrap( pack );
+	return LCUI_Main();
+}
+```
+
+当有了 XML 和 CSS 文件后，需要让程序载入它们，XML 文件的载入与解析功能由 LCUIBuilder_LoadFile() 函数提供，该函数在 `LCUI/gui/builder.h` 头文件有声明。如果 XML 文件载入失败，LCUIBuilder_LoadFile() 函数会返回 NULL，如果载入成功则会返回一个部件，这个部件主要用于容纳 `<ui>` 标签中出现的各个部件，相当于一个容器，对于这个容器，可以先将它追加到根级部件中，然后调用 Widget_Unwrap() 函数展开该部件的内容，在展开后该部件会被销毁。
 
 （待续...）
