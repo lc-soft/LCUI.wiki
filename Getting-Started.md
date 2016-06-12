@@ -219,8 +219,6 @@ int main( int argc, char **argv )
 {
         LCUI_Widget root, pack, btn, txt;
 
-        _wsetlocale(LC_ALL, L"chs");
-        InitConsoleWindow();
         LCUI_Init();
         root = LCUIWidget_GetRoot();
         pack = LCUIBuilder_LoadFile( "helloworld.xml" );
