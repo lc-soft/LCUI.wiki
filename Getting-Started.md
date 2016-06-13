@@ -145,17 +145,17 @@ color、font-size、font-family、text-align 这四个属性是 textview 部件�
 
 int main( int argc, char **argv )
 {
-	LCUI_Widget root, pack;
+        LCUI_Widget root, pack;
 
-	LCUI_Init();
-	root = LCUIWidget_GetRoot();
-	pack = LCUIBuilder_LoadFile( "helloworld.xml" );
-	if( !pack ) {
-		return -1;
-	}
-	Widget_Append( root, pack ); 
-	Widget_Unwrap( pack );
-	return LCUI_Main();
+        LCUI_Init();
+        root = LCUIWidget_GetRoot();
+        pack = LCUIBuilder_LoadFile( "helloworld.xml" );
+        if( !pack ) {
+                return -1;
+        }
+        Widget_Append( root, pack ); 
+        Widget_Unwrap( pack );
+        return LCUI_Main();
 }
 ```
 
