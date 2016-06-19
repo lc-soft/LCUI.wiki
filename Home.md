@@ -1,15 +1,4 @@
 Welcome to the LCUI wiki!
 
-- [前言](introduction)
-- [安装](install)
-- [快速上手](getting_started)
-- [预置的部件](preset_widgets)
-  - [文本(TextView)](preset_widget_textview)
-  - [按钮(Button)](preset_widget_button)
-  - [滚动条(Scrollbar)](preset_widget_scrollbar)
-- [自定义部件](custom_widget)
-- [部件事件](widget_event)
-- [布局](widget_layout)
-- [样式](widget_style)
-- [XML Builder](xml_builder)
-- [系统支持](platform_support)
+- [安装](Install)
+- [快速上手](Getting Started)
