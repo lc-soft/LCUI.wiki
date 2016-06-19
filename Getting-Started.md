@@ -197,11 +197,11 @@ textview.text-hello {
   background-color: #fafafa;
 }
 #btn-ok {
-  margin: 25px;
+  margin: 25px 0 0 25px;
 }
 ```
 
-最后，补充事件绑定与响应的处理代码：
+最后，补充事件绑定与事件响应代码：
 
 ``` c
 #include <LCUI_Build.h>
@@ -246,5 +246,83 @@ int main( int argc, char **argv )
 以下是该应用程序的运行效果：
 
 ![运行效果](http://lcui.lc-soft.io/static/images/wiki/getting_started_step_4.gif)
+
+以上供用户操作的只有按钮，接下来将添加文本编辑框，让用户输入自己的内容。
+
+修改 `helloworld.xml` 文件，添加文本编辑框，并设置初始文本为 `Hello, World!`。
+
+``` xml
+<?xml version="1.0" encoding="UTF-8" ?>
+<lcui-app>
+  <resource type="text/css" src="helloworld.css"/>
+  <resource type="application/font-ttf" src="C:/Windows/Fonts/comic.ttf"/>
+  <ui>
+    <widget id="text-hello" type="textview" class="text-hello">Hello, World!</widget>
+    <widget id="edit" type="textedit">Hello, World!</widget>
+    <widget id="btn-ok" type="button">确定</widget>
+  </ui>
+</lcui-app>
+```
+
+修改 `helloworld.css` 文件，调整文本编辑框的外边距。
+
+``` css
+textview.text-hello {
+  color: #8cc63f;
+  font-size: 18px;
+  font-family: "Comic Sans MS";
+  text-align: center;
+  padding: 25px;
+  margin: 25px 0 0 25px;
+  border: 1px solid #000;
+  background-color: #fafafa;
+}
+#btn-ok, #edit {
+  margin: 25px 0 0 25px;
+}
+```
+
+然后修改 `helloworld.c` 文件，让程序能够在按钮点击后取出文本编辑框内的文本，并将这些文本显示出来。
+
+``` c
+#include <LCUI_Build.h>
+#include <LCUI/LCUI.h>
+#include <LCUI/gui/widget.h>
+#include <LCUI/gui/builder.h>
+#include <LCUI/gui/widget/textview.h>
+#include <LCUI/gui/widget/textedit.h>
+
+static void OnBtnClick( LCUI_Widget self, LCUI_WidgetEvent e, void *arg )
+{
+        wchar_t str[256];
+        LCUI_Widget edit = LCUIWidget_GetById( "edit" );
+        LCUI_Widget txt = LCUIWidget_GetById( "text-hello" );
+        TextEdit_GetTextW( edit, 0, 255, str );
+        TextView_SetTextW( txt, str );
+}
+
+int main( int argc, char **argv )
+{
+        LCUI_Widget root, pack, btn;
+
+        LCUI_Init();
+        root = LCUIWidget_GetRoot();
+        pack = LCUIBuilder_LoadFile( "helloworld.xml" );
+        if( !pack ) {
+                return -1;
+        }
+        Widget_Append( root, pack ); 
+        Widget_Unwrap( pack );
+        btn = LCUIWidget_GetById( "btn-ok" );
+        Widget_BindEvent( btn, "click", OnBtnClick, NULL, NULL );
+        return LCUI_Main();
+}
+```
+
+TextEdit_GetTextW() 函数用于取出文本编辑框内的文本，它的第二个参数是起始读取位置，第三个参数是文本最大长度，返回值为实际读取的文本长度。
+
+以下是该应用程序的运行效果：
+
+![运行效果](http://lcui.lc-soft.io/static/images/wiki/getting_started_step_5.gif)
 
 （待续...）
